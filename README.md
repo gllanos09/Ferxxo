@@ -16,7 +16,7 @@ docs/              Plan de seguridad
 ## Estado
 
 - [x] Paso 1 — Estructura del repo y esqueletos (este commit)
-- [ ] Paso 2 — Auth por invitación, roles, MFA admins, tablas + RLS
+- [~] Paso 2 — Tablas + RLS + roles (migraciones listas y probadas); falta UI de invitación y MFA
 - [ ] Paso 3 — Pipeline de subida y conversión
 - [ ] Paso 4 — Servicio de imágenes con marca de agua
 - [ ] Paso 5 — Dispositivos y sesión única

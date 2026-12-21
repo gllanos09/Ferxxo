@@ -118,7 +118,7 @@ Se incrusta **en el servidor con sharp**. Nunca como capa CSS.
 
 - **Capa A — mosaico casi transparente:** el `client_code` (por ejemplo `C-0147`) repetido en diagonal sobre toda la imagen con una opacidad de 2-3 %. Invisible a simple vista y legible al subir contraste/niveles. Resiste capturas y la compresión de WhatsApp.
 - **Capa B — patrón de puntos:** puntos de 1-2 px con un color casi idéntico al fondo, en posiciones que codifican el `client_code` con corrección de errores, repetidos en varias zonas. Permite identificar al cliente con solo un fragmento de la imagen.
-- `client_code` **no secuencial ni adivinable**: derivado con HMAC(secreto, user_id), truncado. El secreto vive solo en la VM.
+- `client_code` **aleatorio, no secuencial ni adivinable** (ej. `C-7KQ2XM`), generado por la BD al crear el perfil. El `WATERMARK_SECRET` de la VM se usa para cifrar el patrón de puntos.
 - Caché de imágenes marcadas por `(user_id, slide_id)` con TTL corto, para no reprocesar en cada vista.
 - No usar esteganografía de bits menos significativos: la recompresión la destruye.
 - Herramienta admin **"Revelar marca"**: realza el contraste y decodifica el patrón de puntos.

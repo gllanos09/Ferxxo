@@ -23,3 +23,11 @@ Proyecto: plataforma web para ver material médico (PPT/PDF) con acceso por invi
 - Idioma del código: inglés. Textos de interfaz y comentarios de negocio: español.
 - Entregar archivos completos, no fragmentos.
 - Migraciones de BD versionadas en `supabase/migrations/`.
+
+## Base de datos (Supabase)
+- Permisos por columna: en `documents`, `slides` y `devices` NO usar `select('*')`; listar columnas. `original_path`, `base_image_path` y `device_key_hash` no son legibles desde la API (ni por admins).
+- Los permisos de admin exigen MFA (`aal2`) además de `role = 'admin'` (función `public.is_admin()`).
+- El rol `admin` solo se asigna por SQL (`supabase/scripts/promover_admins.sql`), nunca desde la API.
+- Los clientes nacen `invited`; pasan a `active` al llamar `rpc('accept_terms', { p_terms_version })`.
+- Al insertar en `documents` y `module_access`, enviar `created_by` / `granted_by` = id del usuario actual (las políticas lo validan).
+- Tras cada migración nueva: `cd supabase/tests && npm test` debe dar 0 FALLAS.
