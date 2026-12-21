@@ -1,0 +1,31 @@
+# Dependencias y builds
+node_modules/
+dist/
+build/
+.vite/
+
+# Secretos (NUNCA subir)
+.env
+.env.*
+!.env.example
+infra/certs/*
+!infra/certs/.gitkeep
+*.pem
+*.key
+
+# Datos generados por el servicio de imágenes
+image-service/data/
+data/
+
+# Supabase local
+supabase/.temp/
+supabase/.branches/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+npm-debug.log*

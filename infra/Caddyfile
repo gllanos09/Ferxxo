@@ -1,0 +1,19 @@
+# Reemplaza img.TU-DOMINIO.com por tu subdominio real.
+# El certificado es un "Origin Certificate" de Cloudflare (SSL/TLS > Origin Server),
+# guardado en infra/certs/ (esa carpeta está en .gitignore).
+img.TU-DOMINIO.com {
+	tls /certs/origin.pem /certs/origin.key
+
+	encode zstd gzip
+
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+	}
+
+	reverse_proxy image-service:3000 {
+		# IP real del visitante enviada por Cloudflare
+		header_up X-Forwarded-For {http.request.header.CF-Connecting-IP}
+	}
+}

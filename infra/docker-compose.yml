@@ -1,0 +1,43 @@
+# Despliegue en la VM de Oracle Cloud.
+# Uso:  cd infra && docker compose up -d --build
+services:
+  image-service:
+    build: ../image-service
+    restart: unless-stopped
+    env_file: ../image-service/.env
+    environment:
+      NODE_ENV: production
+      DATA_DIR: /app/data
+    volumes:
+      - slides-data:/app/data
+    # NO se publica ningún puerto: solo Caddy puede hablar con este servicio.
+    expose:
+      - "3000"
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 4g
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - image-service
+    ports:
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./certs:/certs:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  slides-data:
+  caddy-data:
+  caddy-config:
