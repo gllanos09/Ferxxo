@@ -30,4 +30,4 @@ Proyecto: plataforma web para ver material médico (PPT/PDF) con acceso por invi
 - El rol `admin` solo se asigna por SQL (`supabase/scripts/promover_admins.sql`), nunca desde la API.
 - Los clientes nacen `invited`; pasan a `active` al llamar `rpc('accept_terms', { p_terms_version })`.
 - Al insertar en `documents` y `module_access`, enviar `created_by` / `granted_by` = id del usuario actual (las políticas lo validan).
-- Tras cada migración nueva: `cd supabase/tests && npm test` debe dar 0 FALLAS.
+- Tras cada migración nueva: `cd supabase/tests && npm test` debe dar 0 FALLAS, y aplicar con `npx supabase db push --remote` (sin `--remote` la CLI apunta a una BD local).
